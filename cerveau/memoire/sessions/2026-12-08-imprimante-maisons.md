@@ -18,6 +18,9 @@ tags: [session]
 - Mortier monocomposant et tête simple : on évite les brevets de tête (XtreeE, COBOD).
 - J'ai compris « preuve » comme « brevets » dans la demande (« pour pas que ça bloque par rapport aux brevets »).
 
+- Suite : banc d'essai numérique de 12 murs (Monte-Carlo) → [materiaux.md](../../../projets/imprimante-maisons/materiaux.md). Les voiles pleins font des ponts thermiques (U 0,44) ; le mortier en sac supprime le gain de coût ; le mur R1 revient à environ 131 €/m² contre environ 208 €/m² pour le marché. Brevets Saint-Gobain EP4041509B1 (voiles rompus) et EP4179171B1 (mousse en ligne) découverts et évités.
+- Suite : options de déplacement comparées (rails, pneus, chenilles, camion à flèche, préfabrication). Proposition B2 sur pneus et longrines qui deviennent l'allée. Brevet Caterpillar US11988324B2 noté.
+
 ## Fichiers modifiés
 - `projets/imprimante-maisons/` (contexte, dossier, maquette-3d.html), `Accueil.md`, `cerveau/memoire/maintenant.md`.
 

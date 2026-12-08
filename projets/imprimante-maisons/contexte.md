@@ -24,6 +24,8 @@ Une machine qui imprime les murs d'une maison de plain-pied, roule sur sa propre
 - **Mortier monocomposant, tête simple.** On évite les brevets de tête d'XtreeE et de COBOD (injection d'adjuvant, lissage actif).
 - **20 jours = ligne de production** le long de la voie, avec toiture préfabriquée et second œuvre à sec. Imprimer les murs ne prend que 2 jours environ.
 
+- 2026-12-08 (suite) : banc d'essai numérique des murs ([materiaux.md](materiaux.md)) : mur retenu R1 à environ 131 €/m² contre environ 208 €/m² pour le parpaing avec isolation extérieure, U ≈ 0,23. Les voiles rompus sont **brevetés par Saint-Gobain** (EP4041509B1). Options de déplacement comparées : proposition **B2 sur pneus**, qui roule sur la voirie provisoire et imprime sur deux longrines qui deviennent l'allée.
+
 ## Risques
 - Aucun avis juridique : il faut une recherche de liberté d'exploitation par un conseil en propriété industrielle avant de construire.
 - Pas d'assurance décennale sans ATEx du CSTB.

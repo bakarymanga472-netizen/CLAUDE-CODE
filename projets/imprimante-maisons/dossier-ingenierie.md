@@ -123,6 +123,34 @@ Le banc numérique montre que la compression dans les peaux reste plus de 50 foi
 
 Délai : compter environ **36 h d'impression par niveau** et 5 à 8 jours de plus sur site pour une maison à étage. La cible de 20 jours n'est pas réaliste pour un R+1 : plutôt 25 à 28 jours (estimation).
 
+### Déplacer la machine : les options comparées (2026-12-08)
+| Option | Exemples existants | Entre deux lots | Préparation du sol | Précision | Transport entre chantiers | Brevets | Verdict |
+|---|---|---|---|---|---|---|---|
+| **Rails au sol** (B1 actuelle) | COBOD BOD3 | Roule sur sa voie, lots **en ligne** seulement | Voie sur traverses, à poser puis reprendre | Très bonne | 2 à 3 semi-remorques et un montage | EP3898144B1 (ICON) contourné | Bon pour une longue rangée de lots |
+| **Portique automoteur sur pneus** (proposition B2) | Coral « Navigator » (bras sur roues) ; grues portiques sur pneus des ports | Roule seul sur la **voirie provisoire**, peut tourner et aller en crabe | 2 **longrines béton par lot**, qui deviennent l'allée ou la terrasse | À prouver (objectif ±5 mm avec guidage par station totale robotisée, HYP) | Modules de moins de 2,55 m de large, donc sans convoi exceptionnel | Caterpillar US11988324B2 (cadre en U + roues, US, demande PCT à vérifier en Europe) ; US11674321 (portique géolocalisé, US, à vérifier) | **Le plus souple** ; à valider sur un démonstrateur |
+| **Bras robot sur chenilles** | CyBe RC (195 000 €), Apis Cor (1,3 t), ICE Coral « Rover » (560 000 $) | Se déplace seul, tout terrain | Aucune | Bonne, mais il faut **6 à 10 repositionnements** par maison (portée de 2,7 à 5 m) | 1 camion, prêt en moins de 2 h | Nombreux (X-Hab US20250236013…) | À **acheter** plutôt qu'à construire ; plain-pied surtout |
+| **Flèche sur camion** | Putzmeister INSTATIQ P1 : flèche de 26 m, prêt en moins d'1 h | Roule sur la route | Aucune | Moyenne (flèche souple) | Aucun : c'est un camion | Putzmeister | Rapide à déplacer, mais cher et moins précis |
+| **Préfabrication foraine** | XtreeE (usines partenaires) | La machine ne bouge pas : on livre des panneaux | Grue de pose | Très bonne (en atelier) | Camions de panneaux | XtreeE | Autre modèle d'entreprise |
+
+Sources : [Coral 3DCP (prix, mobilité)](https://www.coral3dcp.com/storage/app/media/downloads/coral-3dcp-brochure-and-pricing-usa.pdf), [revue Springer 2026 sur l'impression fixe ou mobile](https://link.springer.com/article/10.1007/s00170-026-18751-w), [Caterpillar US11988324B2](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11988324), [US11674321](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11674321), [X-Hab US20250236013](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20250236013).
+
+**« Mettre des routes » : oui, et c'est souvent déjà prévu.**
+- Dans un lotissement, la voirie se fait habituellement en deux phases : une voirie provisoire avant les maisons, la voirie définitive après. Une machine sur pneus peut rouler dessus d'un lot à l'autre. C'est à confirmer avec le lotisseur pour chaque opération.
+- Sur un terrain isolé : plaques de roulage louées 1,50 à 3,80 € par plaque et par jour, ou chemin en gravier stabilisé à 40 à 60 €/m² ([HelloPro](https://conseils.hellopro.fr/quel-budget-prevoir-pour-un-chemin-d-acces-provisoire-de-chantier-6761.html)).
+- **L'idée qui fait économiser** : la « route » dont la machine a besoin sur le lot, ce sont **deux longrines en béton coulées avec la dalle, qui deviennent ensuite l'allée de garage ou la terrasse**. Rien n'est jeté, rien n'est à démonter.
+
+**Transport entre chantiers** : au-delà de 2,55 m de large, c'est un convoi exceptionnel, avec une autorisation du préfet ; la 1re catégorie va jusqu'à 3 m ([service-public](https://entreprendre.service-public.gouv.fr/vosdroits/F23661)). Il faut donc concevoir les modules en moins de 2,55 m de large et moins de 13,6 m de long (plateau de semi-remorque). Exemple : le pont en deux moitiés de 8 m, des jambes repliables, des goupilles de montage rapides.
+
+**Les améliorations de mobilité proposées pour B2** :
+1. 4 bogies à roues orientables à 90° (marche en crabe pour changer de rangée) ;
+2. vérins de calage et inclinomètres pour se mettre de niveau seule ;
+3. guidage par station totale robotisée, la technique des machines à coffrage glissant des routes, connue depuis longtemps ;
+4. wagon pompe et silo attelé ;
+5. modules transportables sans convoi exceptionnel ;
+6. motorisation électrique, sur le réseau du chantier ou sur batteries.
+
+Le point à prouver avant tout : la **précision en impression sur roues**. C'est l'essai n°1 du démonstrateur à l'échelle 1/4.
+
 ## 6. Planning d'une maison en 20 jours sur site
 Le principe : une **ligne de production** le long de la voie. Chaque lot est à une étape différente ; l'imprimante passe d'un lot à l'autre pendant que les équipes finissent les maisons précédentes.
 
