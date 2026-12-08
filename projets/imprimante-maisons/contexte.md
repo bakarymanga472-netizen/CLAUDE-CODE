@@ -16,7 +16,8 @@ Une machine qui imprime les murs d'une maison **d'au moins 2 étages (jusqu'au R
 
 ## Où on en est
 - 2026-12-08 : avant-projet d'ingénieur et veille brevets. Voir [dossier-ingenierie.md](dossier-ingenierie.md).
-- Maquette 3D interactive : https://claude.ai/artifact/WU3pJpA4QVYdaJ6zGKHW5H (source : [maquette-3d.html](maquette-3d.html)). Elle est privée : il faut la partager depuis son menu « Partager » pour la montrer à quelqu'un.
+- Maquette 3D interactive : https://claude.ai/artifact/WU3pJpA4QVYdaJ6zGKHW5H (source : [maquette-3d.html](maquette-3d.html)).
+- Comparatif 3D des 9 façons d'imprimer en hauteur : https://claude.ai/artifact/RWTDvqksFWdB8qjmGsvHMD (source : [comparatif-3d.html](comparatif-3d.html)). Elle est privée : il faut la partager depuis son menu « Partager » pour la montrer à quelqu'un.
 - Machines étudiées : XtreeE, COBOD (BOD3 sur voie), ICON, Constructions-3D (MaxiPrinter), CyBe (sur chenilles), Apis Cor.
 - 2026-12-08 (suite) : banc d'essai numérique des murs ([materiaux.md](materiaux.md)) : mur retenu R1 à environ 131 €/m² contre environ 208 €/m² pour le parpaing avec isolation extérieure, U ≈ 0,23. Les voiles rompus sont **brevetés par Saint-Gobain** (EP4041509B1). Options de déplacement comparées : proposition **B2 sur pneus**, qui roule sur la voirie provisoire et imprime sur deux longrines qui deviennent l'allée.
 
