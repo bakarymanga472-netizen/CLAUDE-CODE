@@ -151,6 +151,44 @@ Sources : [Coral 3DCP (prix, mobilité)](https://www.coral3dcp.com/storage/app/m
 
 Le point à prouver avant tout : la **précision en impression sur roues**. C'est l'essai n°1 du démonstrateur à l'échelle 1/4.
 
+### Au moins 2 étages : toutes les possibilités, et la meilleure (2026-12-08)
+Demande : la machine doit construire **au minimum 2 étages**. Je l'ai interprété comme rez-de-chaussée + 2 étages (R+2, environ 9 m de murs). Ce choix couvre aussi le R+1.
+
+| Façon | Exemple réel | Hauteur | Vitesse sur site | Verdict |
+|---|---|---|---|---|
+| **Cadre à 4 tours, pont qui monte le long des tours** | COBOD BOD2 : maison Kamp C (Belgique) de 8 m, imprimée d'une seule pièce, une couche toutes les 8 min, enveloppe en environ 3 semaines ([Dezeen](https://www.dezeen.com/2020/12/22/kamp-c-completes-two-storey-house-3d-printed-one-piece-onsite/)) ; immeuble ViliaSprint² en R+2 | 8 à 12 m | La plus rapide des solutions éprouvées : ni rehausse, ni déplacement entre niveaux | **Retenue (B3)** |
+| Portique rehaussé à chaque étage | Notre B1 avec le kit étage | Sans limite | Environ une demi-journée perdue par rehausse (estimation) | Écartée |
+| Bras sur flèche | ICON Titan, 899 000 $, 8,2 m, livraison 2027 ([all3dp](https://all3dp.com/4/icons-899k-titan-construction-printer-puts-multistory-construction-in-your-hands-shipping-2027/)) | 8,2 m | Annoncée à 16 pouces/s, non vérifiée | R+1 seulement, achat aux États-Unis |
+| Flèche sur camion | Putzmeister INSTATIQ P1 : portée de 26 m, couches de 10 cm × 30 cm, 10 cm/s, montage en 90 min ([Putzmeister](https://bauma.putzmeister.com/instatiq)) | Portée de 26 m | Très rapide à installer | Gros cordons, prix non publié |
+| Petite imprimante posée à chaque étage | Apis Cor, Dubaï : 9,5 m, imprimante déplacée à la grue, planchers préfabriqués ([Dezeen](https://dezeen.com/2019/12/22/apis-cor-worlds-largest-3d-printed-building-dubai/)) | Sans limite | Lente (beaucoup de déplacements) | Écartée |
+| Bras sur chenilles | CyBe RC, Apis Cor | Environ 3 à 4 m | 6 à 10 repositionnements par niveau | Plain-pied |
+| Robots grimpants | Projets de recherche (université de l'Illinois, Espagne) | Théoriquement sans limite | Non démontrée | Trop tôt |
+| Robot à câbles | Brevet XtreeE | Grande | Non démontrée sur une maison | Breveté et pas mûr |
+| Éléments imprimés en usine, posés à la grue | Tour Tor Alva, 30 m, en Suisse | Sans limite | Pose en quelques jours | Autre métier (usine et transport) |
+
+**Décision : Bâtisseuse B3.** C'est un cadre à 4 tours modulaires sur roues orientables, avec des vérins de calage :
+- **les tours** sont faites de modules de 3 m : 6 m pour un plain-pied, 9 m pour un R+1, 12 m pour un R+2 ;
+- **les mouvements** : deux poutres latérales montent le long des tours (axe vertical), un pont roule sur ces poutres, et un chariot porte la tête ;
+- **le déplacement** : la machine roule entière d'un lot à l'autre, puis **imprime à l'arrêt**, calée sur ses vérins, avec la même précision qu'une BOD2 ;
+- **le chantier** : elle roule sur des bandes de béton qui deviennent l'allée et la terrasse, ou sur des plaques de roulage.
+
+**Brevets à surveiller pour B3** :
+- EP3898144B1 (ICON) : sans objet, puisqu'il n'y a plus de rails ;
+- Caterpillar US11988324B2 : il vise un cadre en U fermé par une traverse et monté sur roues. B3 n'a **pas de traverse fixe**, seulement deux poutres indépendantes reliées par le pont mobile. Le brevet est délivré aux États-Unis ; une demande internationale existe, il faut vérifier si elle est entrée en Europe ;
+- US11674321 : à vérifier ;
+- un éventuel brevet COBOD sur le cadre à tours : rien trouvé, à confirmer par un CPI.
+
+**Comment aller plus vite** (estimations) :
+- couches de 3 cm à 200 mm/s : **environ 18 h d'impression par niveau**, au lieu de 36 h avec des couches de 2 cm à 150 mm/s ;
+- **2 chariots** sur le pont : environ 9 h par niveau (brevets à vérifier) ;
+- plancher bois préfabriqué posé à la grue : environ 1 jour par niveau ;
+- maison R+2 complète : **environ 28 à 32 jours sur site**. Les 20 jours restent l'objectif pour un plain-pied.
+
+**Points à étudier pour B3** :
+- stabilité au vent d'une machine de 12 m, à l'arrêt (vérins, lest) et en déplacement (rouler seulement par vent faible, avec les poutres en bas) ;
+- démontage pour la route : tours en modules de 3 m, poutres et pont en tronçons de moins de 13,6 m de long et 2,55 m de large, donc environ 3 semi-remorques. Montage en environ 1 jour à la grue (estimation) ;
+- structure R+2 : chaînages à chaque niveau, armatures verticales, séisme. Bureau d'études obligatoire.
+
 ## 6. Planning d'une maison en 20 jours sur site
 Le principe : une **ligne de production** le long de la voie. Chaque lot est à une étape différente ; l'imprimante passe d'un lot à l'autre pendant que les équipes finissent les maisons précédentes.
 

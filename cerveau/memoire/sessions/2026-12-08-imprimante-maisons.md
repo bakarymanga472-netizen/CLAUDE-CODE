@@ -21,6 +21,8 @@ tags: [session]
 - Suite : banc d'essai numérique de 12 murs (Monte-Carlo) → [materiaux.md](../../../projets/imprimante-maisons/materiaux.md). Les voiles pleins font des ponts thermiques (U 0,44) ; le mortier en sac supprime le gain de coût ; le mur R1 revient à environ 131 €/m² contre environ 208 €/m² pour le marché. Brevets Saint-Gobain EP4041509B1 (voiles rompus) et EP4179171B1 (mousse en ligne) découverts et évités.
 - Suite : options de déplacement comparées (rails, pneus, chenilles, camion à flèche, préfabrication). Proposition B2 sur pneus et longrines qui deviennent l'allée. Brevet Caterpillar US11988324B2 noté.
 
+- Fin : demande « au minimum 2 étages, le mieux et le plus rapide ». 9 façons d'imprimer en hauteur comparées : cadre à 4 tours, rehausse, bras sur flèche (ICON Titan), camion à flèche (Putzmeister), imprimante posée par grue, chenilles, robots grimpants, câbles, préfabrication. **B3 retenue**. Maquette 3D réécrite (version 2 : roues, vérins, tours modulaires, 1 à 3 niveaux, planchers bois).
+
 ## Fichiers modifiés
 - `projets/imprimante-maisons/` (contexte, dossier, maquette-3d.html), `Accueil.md`, `cerveau/memoire/maintenant.md`.
 
