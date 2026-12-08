@@ -24,6 +24,7 @@ Le point d'entrée du coffre. Claude Code part d'ici, toi aussi.
 | [Bot de trading](projets/bot-trading/contexte.md) | trading |
 | [Verdict (kickly-honnête)](projets/kickly-honnete/contexte.md) | paris sportifs |
 | [CRM chantiers](projets/crm-chantiers/contexte.md) | logiciel |
+| [Imprimante à maisons sur rails](projets/imprimante-maisons/contexte.md) | construction |
 
 ## Qui tu es (à remplir : sans ça, l'IA invente)
 - [Business](cerveau/contexte/business.md) · [Offre](cerveau/contexte/offre.md) · [Clients](cerveau/contexte/clients.md) · [Voix et style](cerveau/contexte/voix.md) · [Objectifs](cerveau/contexte/objectifs.md)

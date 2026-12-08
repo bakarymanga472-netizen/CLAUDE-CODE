@@ -1,6 +1,6 @@
 # Maintenant — mémoire court terme
 
-_Dernière mise à jour : 2026-11-26 (vidéo « Journaliste depuis 10 ans », style anime)_
+_Dernière mise à jour : 2026-12-08 (imprimante à maisons sur rails : avant-projet et maquette 3D)_
 
 ## En cours
 - Configuration Claude remise à zéro (PR #13) : pas de réglages ni d'agents ; un `CLAUDE.md` court a été remis pour le coffre Obsidian (PR #15). Ménage du 2026-11-27 : 5 skills gardés (voix-off, photos-reelles, image-qwen, regarder-video, remotion), plugin Lemo-Opuscar et security-guidance actifs ; tout le reste désactivé ou bloqué dans `.claude/settings.json` (voir `cerveau/tools.md`). Tout reste récupérable dans l'historique Git.
@@ -11,6 +11,7 @@ _Dernière mise à jour : 2026-11-26 (vidéo « Journaliste depuis 10 ans », st
   - `projets/videos-enquete/` : série « Sous scellés », partie 1 « Le sabotage du Rainbow Warrior » (65 s, voix 5 Brooks, vraies photos), rendue, non publiée. Partie 2 à écrire, même voix.
   - Photos : **toujours chercher de vraies photos** (skill `photos-reelles`, licences libres seulement, crédit à l'écran).
   - Voix : **uniquement les 4 voix choisies le 2026-11-25** : 5 Brooks, 12 Desmond, 14 Nora (ElevenLabs via Higgsfield, ~3 crédits par vidéo de 70 s) et 15 SIWIS (gratuite). Voir `.claude/skills/voix-off/voix-choisies.md`.
+- `imprimante-maisons` (2026-12-08) : avant-projet « Bâtisseuse B1 », portique sur voie au sol qui contourne le brevet européen d'ICON EP3898144B1. Maquette 3D : https://claude.ai/artifact/WU3pJpA4QVYdaJ6zGKHW5H. Ensuite : liberté d'exploitation (CPI), e-Soleau, devis, CSTB.
 - `crm-chantiers` : V1 publiée (données d'exemple) → https://claude.ai/artifact/F99bQiFMm8nspVSJjXvpUE
 - `bot-trading` : Aladdin en suivi papier depuis le 2026-10-14 (`python3 -m aladdin.live`). Les skills `trader-*` ont été supprimés de la config.
 

@@ -1,0 +1,356 @@
+<title>Bâtisseuse B1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : maquette d'ingénieur montrée à des partenaires
+   IDEA la revue de conception 3D d'une machine de chantier, cotée et numérotée comme une notice
+   PICTURE le portique jaune qui imprime une maison sur sa voie, au milieu d'une rangée de lots à des étapes différentes
+   COLOUR fond blanc (nuit #111317), encre presque noire, jaune chantier #f3b200, acier #2b2f36, béton gris
+   TYPE Archivo 800 pour les titres + Archivo
+   LAYOUT titre et 4 chiffres en haut, scène 3D pleine largeur, puis pièces et brevets en deux colonnes ; tout empilé sur téléphone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#15171c,#eef0f3);--soft:light-dark(#5a6070,#a7adb9);--line:light-dark(#e2e4e9,#2b2f37);--panel:light-dark(#f3f4f6,#1a1d23);--yel:#f3b200;--steel:light-dark(#2b2f36,#d4d8de)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h1 i{font-style:normal;background:var(--yel);color:#15171c;padding:0 .18em;border-radius:4px}
+.lede{margin:0;color:var(--soft);max-width:56ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:0}
+.kpis div{border-top:3px solid var(--yel);padding-top:6px}
+.kpis dt{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;white-space:nowrap}
+.kpis dd{margin:0;font-size:13px;color:var(--soft)}
+.stage{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.fig{position:relative;max-width:1240px;margin:0 auto;height:clamp(420px,66vh,720px);border-radius:14px;overflow:hidden;background:#dfe8f1;touch-action:none}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lb{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;font-weight:600;color:#15171c}
+.lb b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#15171c;color:#fff;font-size:12px;box-shadow:0 0 0 2px var(--yel)}
+.lb span{background:rgba(255,255,255,.88);padding:2px 7px;border-radius:5px}
+.lot{position:absolute;transform:translate(-50%,-100%);font-size:13px;font-weight:600;background:#15171c;color:#fff;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.lot.on{background:var(--yel);color:#15171c}
+.hud{position:absolute;left:12px;top:12px;right:12px;font-size:13px;font-weight:600;color:#15171c;pointer-events:none}
+.hud span{display:inline-block;background:rgba(255,255,255,.9);padding:5px 10px;border-radius:7px;font-variant-numeric:tabular-nums}
+.ctrl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+.ctrl button{font:600 14px Archivo,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #15171c;background:#fff;color:#15171c;cursor:pointer}
+.ctrl button.main{background:#15171c;color:#fff}
+.ctrl button:hover{background:var(--yel);color:#15171c}
+.ctrl button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px)}
+h2{font-weight:800;font-size:24px;letter-spacing:-.01em;line-height:1.15;margin:0 0 12px}
+ol.parts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.parts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+ol.parts b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--steel);color:var(--bg);font-size:12px}
+ol.parts strong{font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--soft);font-size:13px}
+td:first-child{white-space:nowrap;font-weight:600}
+.note{font-size:13px;color:var(--soft);margin-top:14px;max-width:80ch}
+@media(max-width:860px){.head,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.lb span{display:none}.fig{height:clamp(400px,62svh,560px)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400;flex:none}}
+</style>
+
+<header class="band">
+  <div class="wrap head">
+    <div>
+      <h1>Bâtisseuse <i>B1</i></h1>
+      <p class="lede">L'imprimante à maisons qui roule sur sa propre voie, d'un lot à l'autre. Concept d'ingénieur : les chiffres sont des estimations, et les brevets sont à confirmer par un conseil en propriété industrielle.</p>
+    </div>
+    <dl class="kpis">
+      <div><dt>≈ 36 h</dt><dd>impression des murs d'une maison de 100 m²</dd></div>
+      <div><dt>≈ 19 km</dt><dd>de cordon de 50 × 20 mm</dd></div>
+      <div><dt>≈ 19 m³</dt><dd>de mortier monocomposant</dd></div>
+      <div><dt>20 j</dt><dd>sur site par maison (objectif)</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="stage">
+  <div class="fig" id="fig">
+    <canvas id="c" aria-label="Maquette 3D de la Bâtisseuse B1 : un portique jaune sur une voie au sol imprime une maison, entre une maison finie et deux lots en préparation"></canvas>
+    <div id="labels"></div>
+    <div class="hud"><span id="hud">Chargement de la maquette 3D…</span></div>
+    <div class="ctrl">
+      <button id="play" class="main">Pause</button>
+      <button id="next">Lot suivant</button>
+      <button id="view">Vue : ensemble</button>
+      <button id="lab">Masquer les numéros</button>
+      <button id="tarp">Bâche : non</button>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Les 10 pièces numérotées dans la maquette</h2>
+      <ol class="parts">
+        <li><b>1</b><span><strong>Voie au sol</strong> sur traverses, posée hors de la dalle, en modules de 6 m joints par éclisses boulonnées.</span></li>
+        <li><b>2</b><span><strong>Bogies à adhérence</strong> : roues motrices, sans crémaillère, freins à manque de courant.</span></li>
+        <li><b>3</b><span><strong>Jambes en A</strong>, synchronisées par un repère absolu le long de la voie.</span></li>
+        <li><b>4</b><span><strong>Pont fixe</strong> de 16 m, environ 5,4 m sous la poutre et 13,7 m libres entre les jambes.</span></li>
+        <li><b>5</b><span><strong>Chariot</strong> qui court sur le pont (axe X).</span></li>
+        <li><b>6</b><span><strong>Mât télescopique</strong> (axe Z), course d'environ 3 m : c'est la tête qui monte, pas le pont.</span></li>
+        <li><b>7</b><span><strong>Tête simple</strong> : buse 50 × 20 mm, sans injection d'adjuvant ni malaxeur.</span></li>
+        <li><b>8</b><span><strong>Wagon malaxeur-pompe</strong> avec silo, qui suit le portique sur la même voie.</span></li>
+        <li><b>9</b><span><strong>Scrutateurs laser de sécurité</strong> aux bogies et arrêts d'urgence sur les jambes.</span></li>
+        <li><b>10</b><span><strong>Lot en cours</strong> : dalle talochée au laser, murs extérieurs en double peau à remplir d'isolant.</span></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Les brevets qu'elle contourne</h2>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Brevet</th><th>Ce qu'il protège</th><th>Notre réponse</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Brevet">EP3898144B1 (ICON)</td><td data-l="Protège">Rails montés sur la fondation</td><td data-l="Réponse">Voie au sol, hors dalle (1)</td></tr>
+            <tr><td data-l="Brevet">EP3898144B1 (ICON)</td><td data-l="Protège">Entraînement pignon-crémaillère</td><td data-l="Réponse">Roues à adhérence (2)</td></tr>
+            <tr><td data-l="Brevet">EP3898144B1 (ICON)</td><td data-l="Protège">Pont qui monte et descend</td><td data-l="Réponse">Pont fixe, mât télescopique (4, 6)</td></tr>
+            <tr><td data-l="Brevet">US12558809B2 (ICON, US)</td><td data-l="Protège">Rails à ergot et rainure</td><td data-l="Réponse">Éclisses boulonnées (1)</td></tr>
+            <tr><td data-l="Brevet">WO2023138740 (COBOD), XtreeE</td><td data-l="Protège">Adjuvant injecté en ligne</td><td data-l="Réponse">Mortier monocomposant (8)</td></tr>
+            <tr><td data-l="Brevet">XtreeE</td><td data-l="Protège">Lissage actif à la buse</td><td data-l="Réponse">Buse simple (7)</td></tr>
+            <tr><td data-l="Brevet">EP4419299B1 (COBOD)</td><td data-l="Protège">Jumeau 3D anti-collision</td><td data-l="Réponse">Tête toujours au-dessus, butées (5, 6)</td></tr>
+            <tr><td data-l="Brevet">EP4000834B1 (ICON)</td><td data-l="Protège">Profilomètre et sous-couches</td><td data-l="Réponse">Dalle plane au laser (10)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Lecture des revendications faite le 8 décembre 2026 sur Google Patents et le registre européen. Ce n'est pas un avis juridique : une recherche de liberté d'exploitation par un conseil en propriété industrielle reste nécessaire avant de construire. La maquette est un schéma de principe ; les proportions sont justes, les détails sont simplifiés.</p>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const fig = $('#fig'), cv = $('#c'), hud = $('#hud'), labels = $('#labels');
+if (!window.THREE || !THREE.OrbitControls) { hud.textContent = 'La 3D n\'a pas pu se charger (bibliothèque bloquée ou réseau).'; }
+else {
+const R = new THREE.WebGLRenderer({canvas: cv, antialias: true});
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const S = new THREE.Scene();
+S.background = new THREE.Color('#dfe8f1'); S.fog = new THREE.Fog('#dfe8f1', 70, 150);
+const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
+const ctl = new THREE.OrbitControls(cam, cv);
+ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 5; ctl.maxDistance = 95;
+S.add(new THREE.HemisphereLight('#ffffff', '#a89a7c', 0.7));
+const sun = new THREE.DirectionalLight('#fff3dc', 0.85);
+sun.position.set(20, 32, 14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left: -36, right: 36, top: 36, bottom: -36, near: 1, far: 100});
+S.add(sun);
+
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: .85}, o));
+const YEL = M('#f3b200', {roughness: .55}), STEEL = M('#2b2f36', {roughness: .6, metalness: .3});
+const RAIL = M('#80858d', {roughness: .35, metalness: .7}), CONC = M('#cfcac2');
+const add = (geo, mat, x, y, z, parent = S) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const box = (w, h, d, mat, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), mat, x, y, z, parent);
+const beam = (a, b, t, mat, parent) => {
+  const d = new THREE.Vector3().subVectors(b, a), m = box(t, d.length(), t, mat, 0, 0, 0, parent);
+  m.position.copy(a).addScaledVector(d, .5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m;
+};
+
+// Terrain, lots et voie
+const ground = add(new THREE.PlaneGeometry(240, 240), M('#cbbd9e'), 0, 0, 0); ground.rotation.x = -Math.PI / 2; ground.castShadow = false;
+const TX = 7.5, Z0 = -44, Z1 = 28, LEN = Z1 - Z0, SLAB = .3, WALL = 2.6;
+const LOTS = [16, 0, -16, -32];
+LOTS.forEach(z => box(13, .02, 13, M('#b9ac91'), 0, .01, z));
+[-1, 1].forEach(s => {
+  box(2.4, .08, LEN, M('#a8a296'), s * TX, .04, (Z0 + Z1) / 2);
+  [-.5, .5].forEach(o => box(.08, .14, LEN, RAIL, s * TX + o, .27, (Z0 + Z1) / 2));
+  for (let z = Z0 + 6; z < Z1; z += 6) [-.5, .5].forEach(o => box(.03, .1, .5, STEEL, s * TX + o + (o < 0 ? -.055 : .055), .27, z));
+});
+const nSl = Math.floor(LEN / .7) * 2, sl = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, .12, .22), M('#8d7a62'), nSl);
+{ const o = new THREE.Object3D(); let i = 0;
+  for (let z = Z0 + .35; i < nSl; z += .7) [-1, 1].forEach(s => { if (i < nSl) { o.position.set(s * TX, .14, z); o.updateMatrix(); sl.setMatrixAt(i++, o.matrix); } });
+  sl.receiveShadow = sl.castShadow = true; S.add(sl); }
+
+// Maisons
+const stripes = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 32; const g = c.getContext('2d');
+  g.fillStyle = '#c4bdb1'; g.fillRect(0, 0, 8, 32); g.fillStyle = '#a69e90'; g.fillRect(0, 29, 8, 3); return c; })();
+const WALLS = [[-5, -4.85, 5, -4.85, .3], [-5, 4.85, -.6, 4.85, .3], [.6, 4.85, 5, 4.85, .3], [-4.85, -4.7, -4.85, 4.7, .3], [4.85, -4.7, 4.85, 4.7, .3], [1, -4.7, 1, 4.7, .2]];
+function makeHouse(z) {
+  const g = new THREE.Group(); g.position.z = z; S.add(g);
+  const slab = box(11, SLAB, 11, CONC, 0, SLAB / 2, 0, g);
+  const walls = WALLS.map(([x1, z1, x2, z2, t]) => {
+    const len = Math.hypot(x2 - x1, z2 - z1), geo = new THREE.BoxGeometry(len, 1, t); geo.translate(0, .5, 0);
+    const tex = new THREE.CanvasTexture(stripes); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    const m = add(geo, M('#ffffff', {map: tex}), (x1 + x2) / 2, SLAB, (z1 + z2) / 2, g);
+    m.rotation.y = -Math.atan2(z2 - z1, x2 - x1); m.userData.tex = tex; return m;
+  });
+  return {g, slab, walls, h: 0, roof: null, extras: []};
+}
+function setH(H, h) { H.h = h; H.walls.forEach(w => { w.visible = h > .005; w.scale.y = Math.max(h, .005); w.userData.tex.repeat.set(1, Math.max(h / .1, .05)); }); }
+function finish(H, drop) {
+  setH(H, WALL);
+  const glass = M('#33414f', {roughness: .2, metalness: .3});
+  [[-3, -5.02, 0], [3, -5.02, 0], [-3, 5.02, 0], [3, 5.02, 0]].forEach(([x, z]) => H.extras.push(box(1.4, 1.2, .06, glass, x, SLAB + 1.6, z, H.g)));
+  [[-5.02, -2.5], [-5.02, 2.5], [5.02, -2.5], [5.02, 2.5]].forEach(([x, z]) => H.extras.push(box(.06, 1.2, 1.4, glass, x, SLAB + 1.6, z, H.g)));
+  H.extras.push(box(1.2, 2.1, .34, M('#6b4a32'), 0, SLAB + 1.05, 4.85, H.g));
+  const sh = new THREE.Shape(); sh.moveTo(-5.6, 0); sh.lineTo(5.6, 0); sh.lineTo(0, 2.2); sh.lineTo(-5.6, 0);
+  const geo = new THREE.ExtrudeGeometry(sh, {depth: 11.2, bevelEnabled: false}); geo.translate(0, 0, -5.6);
+  H.roof = add(geo, M('#434a54', {roughness: .7}), 0, drop ? 14 : SLAB + WALL, 0, H.g);
+  H.roofT = drop ? 0 : 1;
+}
+
+// Portique
+const G = new THREE.Group(); S.add(G);
+const legTop = 5.3, bz = 1.6, WH = new THREE.CylinderGeometry(.25, .25, .16, 20);
+const scanners = [];
+[-1, 1].forEach(s => {
+  const x = s * TX;
+  [-bz, bz].forEach(z => {
+    box(1.3, .45, 1.5, STEEL, x, .98, z, G);
+    [-.45, .45].forEach(wz => [-.5, .5].forEach(o => { const w = add(WH, STEEL, x + o, .59, z + wz, G); w.rotation.z = Math.PI / 2; }));
+    scanners.push(box(.28, .2, .22, M('#ffd200'), x, .9, z + (z > 0 ? .86 : -.86), G));
+    beam(new THREE.Vector3(x, 1.2, z), new THREE.Vector3(x, legTop, 0), .34, YEL, G);
+  });
+  beam(new THREE.Vector3(x, 2.6, -bz * .7), new THREE.Vector3(x, 2.6, bz * .7), .22, YEL, G);
+  box(.9, .3, .9, STEEL, x, legTop + .1, 0, G);
+  box(.55, .9, .35, M('#9aa1aa'), x - s * .45, 2.1, .75, G);
+  add(new THREE.CylinderGeometry(.09, .09, .08, 16), M('#d61f1f'), x - s * .2, 1.7, -.95, G).rotation.x = Math.PI / 2;
+});
+const bridge = box(2 * TX + 1.4, .9, .8, YEL, 0, 5.85, 0, G);
+box(2 * TX + 1.4, .06, .08, STEEL, 0, 6.33, .3, G); box(2 * TX + 1.4, .06, .08, STEEL, 0, 6.33, -.3, G);
+const tarp = box(2 * TX + 2, .04, 6, M('#eef3f7', {transparent: true, opacity: .55, roughness: .9}), 0, 7.3, 0, G); tarp.visible = false; tarp.castShadow = false;
+const C = new THREE.Group(); G.add(C);
+box(1.4, 1.3, 1.3, STEEL, 0, 5.85, 0, C); box(1.42, .12, 1.32, YEL, 0, 6.52, 0, C);
+box(.46, 1.2, .46, STEEL, 0, 4.6, 0, C);
+const unitDown = (w, mat) => { const geo = new THREE.BoxGeometry(w, 1, w); geo.translate(0, -.5, 0); return add(geo, mat, 0, 0, 0, C); };
+const mastA = unitDown(.36, YEL), mastB = unitDown(.27, STEEL);
+const head = new THREE.Group(); C.add(head);
+box(.56, .42, .56, YEL, 0, -.21, 0, head); box(.3, .25, .3, STEEL, 0, -.55, 0, head); box(.14, .12, .06, M('#15171c'), 0, -.73, 0, head);
+const HEADLEN = .79;
+
+// Wagon malaxeur-pompe
+const W = new THREE.Group(); S.add(W);
+box(1.7, .3, 4.4, STEEL, TX, .95, 0, W);
+[-1.5, 1.5].forEach(z => [-.5, .5].forEach(o => { const w = add(WH, STEEL, TX + o, .59, z, W); w.rotation.z = Math.PI / 2; }));
+add(new THREE.CylinderGeometry(.72, .72, 1.7, 24), M('#c9ccd1', {metalness: .3, roughness: .5}), TX, 2.15, 1.1, W);
+add(new THREE.ConeGeometry(.72, .6, 24), M('#c9ccd1', {metalness: .3, roughness: .5}), TX, 3.3, 1.1, W);
+box(1.2, .8, 1.1, YEL, TX, 1.5, -.4, W); box(.9, .6, 1.2, STEEL, TX, 1.4, -1.6, W);
+let hose = null;
+
+// Repères
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z), wp = o => o.getWorldPosition(new THREE.Vector3());
+const PARTS = [
+  [1, 'Voie au sol', () => v3(TX, .45, G.position.z - 8)],
+  [2, 'Bogie à adhérence', () => v3(TX, 1.35, G.position.z - bz)],
+  [3, 'Jambe en A', () => v3(TX, 3.6, G.position.z + .7)],
+  [4, 'Pont fixe', () => v3(-3.2, 6.6, G.position.z)],
+  [5, 'Chariot', () => wp(C).add(v3(0, 6.9, 0))],
+  [6, 'Mât télescopique', () => wp(head).add(v3(.5, (4.0 - wp(head).y) / 2 + .2, 0))],
+  [7, 'Tête', () => wp(head).add(v3(.55, -.4, 0))],
+  [8, 'Wagon malaxeur-pompe', () => v3(TX, 4.1, W.position.z + 1.1)],
+  [9, 'Scrutateur laser', () => wp(scanners[3]).add(v3(0, .3, .3))],
+  [10, 'Lot en cours', () => v3(-4.5, 1.2, LOTS[cur] + 5.4)]
+];
+labels.innerHTML = PARTS.map(([n, t]) => `<div class="lb" id="p${n}"><b>${n}</b><span>${t}</span></div>`).join('') + LOTS.map((z, i) => `<div class="lot" id="l${i}"></div>`).join('');
+const NAMES = {fini: 'Finie (J19)', toit: 'Toiture (J11)', impr: 'Impression (J8)', dalle: 'Dalle (J4)', terre: 'Terrassement (J1)'};
+
+// Etat
+let houses, cur, phase, t, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, showLab = true, view = 0, wait = 0, moveFrom = 0;
+function reset() {
+  if (houses && typeof camTo === 'function') setTimeout(() => { lastGZ = G.position.z; camTo(view, true); }, 0);
+  if (houses) houses.forEach(H => H && S.remove(H.g));
+  houses = LOTS.map((z, i) => i < 3 ? makeHouse(z) : null);
+  finish(houses[0], false); setH(houses[1], 1.2); setH(houses[2], 0);
+  houses.st = ['fini', 'impr', 'dalle', 'terre'];
+  cur = 1; phase = 'impr'; t = 1.2 / .1 * LAYER_T; G.position.z = LOTS[1]; W.position.z = LOTS[1] + 6.4;
+}
+const LAYER_T = 1.7, LAYERS = WALL / .1;
+const PATH = (() => { const p = [[-4.85, -4.85, 1], [4.85, -4.85, 1], [4.85, 4.85, 1], [-4.85, 4.85, 1], [-4.85, -4.85, 1], [1, -4.7, 0], [1, 4.7, 1], [-4.85, -4.85, 0]];
+  const seg = []; let L = 0; for (let i = 0; i < p.length - 1; i++) { const l = Math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]); seg.push({a: p[i], b: p[i + 1], l, s: L}); L += l; } return {seg, L}; })();
+function along(f) { const d = f * PATH.L; const s = PATH.seg.find(q => d <= q.s + q.l) || PATH.seg[PATH.seg.length - 1]; const k = (d - s.s) / s.l;
+  return [s.a[0] + (s.b[0] - s.a[0]) * k, s.a[1] + (s.b[1] - s.a[1]) * k]; }
+function placeHead(x, lz, nozzleY) {
+  C.position.x = x; G.position.z = LOTS[cur] + lz; W.position.z = G.position.z + 6.4;
+  const top = nozzleY + HEADLEN, rem = Math.max(4.0 - top, .05);
+  head.position.y = top; mastA.position.y = 4.15; mastA.scale.y = rem / 2 + .3; mastB.position.y = 4.0 - rem / 2 + .15; mastB.scale.y = rem / 2 + .15;
+}
+function advance() {
+  if (phase !== 'impr') return;
+  setH(houses[cur], WALL); houses.st[cur] = 'toit';
+  if (cur + 1 >= LOTS.length || !houses[cur + 1]) { phase = 'fin'; wait = 0; return; }
+  phase = 'move'; moveFrom = G.position.z; wait = 0;
+}
+reset();
+
+// Caméra
+const VIEWS = ['ensemble', 'tête', 'dessus'];
+function camTo(i, now) {
+  const z = G.position.z, hp = wp(head);
+  const k = cam.aspect < 1 ? 1.75 : 1;
+  const P = [[v3(13 * k, 13 * k, z + 15 * k), v3(0, 2.2, z - 1)], [hp.clone().add(v3(5 * k, 3.2 * k, 6 * k)), hp], [v3(.01, 40 * k, z + .01), v3(0, 0, z)]][i];
+  if (now) { cam.position.copy(P[0]); ctl.target.copy(P[1]); } else { camAnim = {p0: cam.position.clone(), t0: ctl.target.clone(), p1: P[0], t1: P[1], k: 0}; }
+}
+let camAnim = null, touched = false, lastGZ = G.position.z; camTo(0, true);
+ctl.addEventListener('start', () => { touched = true; camAnim = null; });
+
+// Interface
+$('#play').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Reprendre'; };
+$('#play').textContent = playing ? 'Pause' : 'Reprendre';
+$('#next').onclick = () => advance();
+$('#view').onclick = e => { view = (view + 1) % 3; e.target.textContent = 'Vue : ' + VIEWS[view]; camTo(view, false); };
+$('#lab').onclick = e => { showLab = !showLab; labels.hidden = !showLab; e.target.textContent = showLab ? 'Masquer les numéros' : 'Afficher les numéros'; };
+$('#tarp').onclick = e => { tarp.visible = !tarp.visible; e.target.textContent = 'Bâche : ' + (tarp.visible ? 'oui' : 'non'); };
+
+const ro = new ResizeObserver(() => { const w = fig.clientWidth, h = fig.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (!touched) camTo(view, true); });
+ro.observe(fig);
+
+// Boucle
+let last = performance.now(), frame = 0;
+function tick(now) {
+  const dt = Math.min((now - last) / 1000, .05); last = now; frame++;
+  if (playing) {
+    if (phase === 'impr') {
+      t += dt; const h = Math.min(t / LAYER_T * .1, WALL); setH(houses[cur], h);
+      const [x, z] = along((t % LAYER_T) / LAYER_T); placeHead(x, z, SLAB + h + .02);
+      if (h >= WALL) advance();
+    } else if (phase === 'move') {
+      wait += dt; const lift = Math.min(wait / 1, 1);
+      placeHead(C.position.x * (1 - dt), G.position.z - LOTS[cur], SLAB + WALL + .02 + lift * .24);
+      if (wait > 1) { const target = LOTS[cur + 1], k = Math.min((wait - 1) / 5, 1), e = k * k * (3 - 2 * k);
+        G.position.z = moveFrom + (target - moveFrom) * e; W.position.z = G.position.z + 6.4;
+        if (k >= 1) { const prev = houses[cur]; finish(prev, true); houses.st[cur] = 'fini';
+          cur++; houses.st[cur] = 'impr'; if (cur + 1 < LOTS.length) { houses[cur + 1] = houses[cur + 1] || makeHouse(LOTS[cur + 1]); houses.st[cur + 1] = 'dalle'; }
+          phase = 'impr'; t = 0; } }
+    } else if (phase === 'fin') { wait += dt; if (wait > 1.2 && houses[cur].roof === null) { finish(houses[cur], true); houses.st[cur] = 'fini'; } if (wait > 5) reset(); }
+  }
+  houses.forEach(H => { if (H && H.roof && H.roofT < 1) { H.roofT = Math.min(H.roofT + dt / 1.4, 1); const e = 1 - (1 - H.roofT) ** 3; H.roof.position.y = 14 + (SLAB + WALL - 14) * e; } });
+  if (camAnim) { camAnim.k = Math.min(camAnim.k + dt / .9, 1); const e = camAnim.k * camAnim.k * (3 - 2 * camAnim.k);
+    cam.position.lerpVectors(camAnim.p0, camAnim.p1, e); ctl.target.lerpVectors(camAnim.t0, camAnim.t1, e); if (camAnim.k >= 1) camAnim = null; }
+  else if (view === 1) { const hp = wp(head), d = hp.clone().sub(ctl.target); ctl.target.add(d); cam.position.add(d); }
+  else { const d = G.position.z - lastGZ; cam.position.z += d; ctl.target.z += d; }
+  lastGZ = G.position.z;
+  if (frame % 2 === 0) {
+    if (hose) { S.remove(hose); hose.geometry.dispose(); }
+    const gz = G.position.z, cx = C.position.x;
+    const curve = new THREE.CatmullRomCurve3([v3(TX + .3, 1.7, W.position.z - 1.6), v3(TX + 1.1, 3.6, gz + 2.4), v3(TX + .2, 6.55, gz + .25), v3((TX + cx) / 2, 6.6, gz + .25), v3(cx + .3, 6.6, gz + .2)]);
+    hose = add(new THREE.TubeGeometry(curve, 40, .07, 8), M('#1d2127'), 0, 0, 0);
+  }
+  ctl.update(); R.render(S, cam);
+  const w = fig.clientWidth, h = fig.clientHeight, place = (el, p) => { const v = p.project(cam); const ok = v.z < 1 && v.x > -1.05 && v.x < 1.05 && v.y > -1.05 && v.y < 1.05;
+    el.style.display = ok ? '' : 'none'; if (ok) { el.style.left = ((v.x + 1) / 2 * w).toFixed(1) + 'px'; el.style.top = ((1 - v.y) / 2 * h).toFixed(1) + 'px'; } };
+  if (showLab) {
+    PARTS.forEach(([n, , f]) => place(document.getElementById('p' + n), f()));
+    LOTS.forEach((z, i) => { const el = document.getElementById('l' + i); el.textContent = 'Lot ' + (i + 1) + ' · ' + NAMES[houses.st[i]]; el.classList.toggle('on', i === cur && phase === 'impr'); place(el, v3(0, houses.st[i] === 'fini' || houses.st[i] === 'toit' ? 5.6 : 3.4, z)); });
+  }
+  const H = houses[cur], p = Math.min(H.h / WALL, 1), hrs = p * 36, layer = Math.min(Math.round(p * 130), 130);
+  hud.textContent = phase === 'impr' ? `Lot ${cur + 1} · couche ${layer}/130 · mur ${H.h.toFixed(2).replace('.', ',')} m · temps machine ≈ ${Math.floor(hrs)} h ${String(Math.round(hrs % 1 * 60)).padStart(2, '0')}`
+    : phase === 'move' ? `Lot ${cur + 1} imprimé · le portique roule vers le lot ${cur + 2}, la toiture préfabriquée est posée derrière lui` : 'Ligne terminée · la démonstration recommence';
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+}
+}
+</script>

@@ -1,0 +1,25 @@
+---
+type: session
+date: "2026-12-08"
+projets: [imprimante-maisons]
+tags: [session]
+---
+
+# Session du 2026-12-08 : imprimante à maisons sur rails
+
+## Fait
+- État de l'art : XtreeE (11 familles de brevets), COBOD (BOD3 sur voie au sol), ICON, Constructions-3D (MaxiPrinter), CyBe (sur chenilles), Apis Cor. Délais réels constatés (ViliaSprint², Irlande, Australie).
+- Veille brevets : revendications lues pour EP3898144B1, EP3898145B1 et EP4000834B1 (ICON), EP4419299B1 et WO2023138740 (COBOD), US10780637 (Apis Cor). Le brevet ICON sur les rails à ergot (US12558809) est retiré en Europe (EP4086064A1).
+- Avant-projet « Bâtisseuse B1 » : [dossier-ingenierie](../../../projets/imprimante-maisons/dossier-ingenierie.md), avec dimensionnement (environ 36 h d'impression, 19 m³ de mortier) et planning en 20 jours.
+- Maquette 3D interactive publiée (Three.js) : https://claude.ai/artifact/WU3pJpA4QVYdaJ6zGKHW5H. Testée sur ordinateur et sur téléphone, sans erreur.
+
+## Décisions (et pourquoi)
+- Voie au sol hors dalle, entraînement par adhérence, pont fixe et mât télescopique : chacun de ces trois choix retire un élément de la revendication 1 d'EP3898144B1.
+- Mortier monocomposant et tête simple : on évite les brevets de tête (XtreeE, COBOD).
+- J'ai compris « preuve » comme « brevets » dans la demande (« pour pas que ça bloque par rapport aux brevets »).
+
+## Fichiers modifiés
+- `projets/imprimante-maisons/` (contexte, dossier, maquette-3d.html), `Accueil.md`, `cerveau/memoire/maintenant.md`.
+
+## Prochaine étape
+- CPI (liberté d'exploitation), e-Soleau, devis des fabricants, rendez-vous avec le CSTB.
