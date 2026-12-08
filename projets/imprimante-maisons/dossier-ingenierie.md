@@ -50,6 +50,9 @@ Les brevets sont **territoriaux** : un brevet américain ne s'applique pas en Fr
 | 7 familles XtreeE | XtreeE | Tête intelligente : injection d'adjuvant, **lissage actif à la buse**, recoloration, mesure laser de la largeur du cordon, retardateur | Actifs (9 familles délivrées) | Pas d'injection, pas de lissage actif ; au besoin des truelles **passives** (enseignées dès 1996 par le Contour Crafting, dont plusieurs brevets ont expiré) ; un simple capteur de hauteur |
 | EP3431172B1 | Titulaire non vérifié | Buse avec malaxeur actif pour accélérateur | À vérifier | Mortier 1K, sans malaxeur dans la buse |
 | US10780637B2, US10857694B2 | Apis Cor | Imprimante polaire rotative, mât télescopique à diagonales | Actifs (US) | Architecture différente (portique) |
+| **EP4041509B1** (FR3101805B1) | Saint-Gobain Weber et Isover | Murs imprimés à **voiles rompus** (renforts qui ne touchent pas la paroi opposée) et cavité isolée | Délivré le 2025-01-15, actif en France | Voiles **traversants** espacés + attaches (voir [materiaux.md](materiaux.md)) |
+| **EP4179171B1** (FR3112356B1) | Saint-Gobain Weber France | Mousse ajoutée au mortier **pendant son transport** vers la tête, pour imprimer des parties isolantes | Délivré le 2024-09-11, actif | Pas de moussage en ligne ; isolant **coulé** dans la cavité |
+| FR3073170B1 | XtreeE | **Second robot** qui tient une pièce pendant qu'on imprime autour | Délivré (2020) | Attaches enfoncées à la main dans le cordon frais |
 
 **Domaine libre utile** : l'idée générale d'un portique sur rails qui imprime une maison est publiée depuis les travaux de Behrokh Khoshnevis (Contour Crafting, années 1990-2000). Elle ne peut plus être brevetée en tant que telle. Certains de ses brevets ont expiré, par exemple US7814937 (« Deployable contour crafting », expiré en 2022 faute d'annuités) ([Google Patents](https://patents.google.com/patent/US7814937)).
 
@@ -83,7 +86,42 @@ Hypothèses : maison de plain-pied de 100 m² (10 × 10 m). Seuls les 40 m de **
 - À 150 mm/s de moyenne (le maximum des machines du marché est de 250 mm/s) : environ **36 h d'impression**, soit 2 jours en 2 postes.
 - Une couche toutes les 16 minutes environ, soit environ 75 mm par heure : faisable avec un bon mortier 1K, **à valider** par des essais de constructibilité (risque d'effondrement des premières couches si on va trop vite).
 - Volume : cordon de 50 × 20 mm, soit environ **19 m³ de mortier** (environ 42 t) ; débit moyen environ 0,5 m³/h, donc une petite pompe suffit.
-- Murs extérieurs : double peau remplie d'isolant, pour respecter la RE2020. Le béton seul n'isole pas.
+- Murs extérieurs : double peau remplie d'isolant, pour respecter la RE2020. Le béton seul n'isole pas. Le choix du mur est détaillé dans [materiaux.md](materiaux.md) : retenir des **voiles traversants espacés de 1,5 m avec des attaches**, et pas les voiles rompus, qui sont brevetés par Saint-Gobain (EP4041509B1).
+
+### Ce que la machine sait faire, et ce qu'elle ne fait pas
+- **Elle imprime** :
+  - les murs extérieurs porteurs en double peau, avec une cavité à remplir ;
+  - les murs intérieurs porteurs, les murs courbes ;
+  - les réservations pour fenêtres, portes et gaines ;
+  - les coffrages perdus de poteaux et de chaînages.
+- **Entre deux maisons, elle sait aussi imprimer** des murs de clôture, des murets et petits soutènements, des abris et garages, des bancs et jardinières. Ce sont des revenus en plus.
+- **Avec des options** :
+  - une potence sur le pont pour poser les linteaux et les armatures ;
+  - un second tuyau pour couler l'isolant ;
+  - une bâche contre la pluie.
+- **Elle ne fait pas** : la toiture (préfabriquée), les menuiseries, l'électricité et la plomberie, les finitions.
+
+### Le R+1 (maison à étage) : oui, avec un « kit étage »
+Précédents :
+- maison de deux étages à Beckum, en Allemagne, imprimée par PERI avec une imprimante COBOD (murs à trois parois remplis d'isolant) ([3D Natives](https://www.3dnatives.com/en/the-first-3d-printed-residential-building-300920205/)) ;
+- Phoenix d'ICON, conçue pour des bâtiments jusqu'à 27 pieds, soit environ 8 m ([Dezeen](https://www.dezeen.com/2024/03/12/icon-phoenix-3d-printer-multi-story-structures/)) ;
+- ViliaSprint² à Reims, en R+2.
+
+Comment la B1 le fait :
+1. Elle imprime le rez-de-chaussée comme une maison de plain-pied, puis coule le chaînage haut.
+2. On pose un **plancher bois préfabriqué** (sec, léger, rapide), avec la potence ou une grue.
+3. On **rehausse le portique** : des modules de jambe de 3 m sont boulonnés entre les bogies et les jambes en A, en une demi-journée à la grue. Le pont reste fixe pendant l'impression : c'est une rehausse entre deux phases, pas un axe qui bouge en cours d'impression. Ce point est à faire confirmer par un CPI au regard d'EP3898144B1.
+4. Elle imprime l'étage, avec la même course de mât d'environ 3 m.
+
+Points d'ingénierie à traiter :
+- **vent** sur un portique plus haut : lest sur les bogies, pinces de rail en impression ;
+- **chaînages** horizontaux à chaque niveau, armatures verticales dans les noyaux aux angles et autour des ouvertures ;
+- **séisme** selon la zone (Eurocode 8) ;
+- un bureau d'études structure est **obligatoire**.
+
+Le banc numérique montre que la compression dans les peaux reste plus de 50 fois sous la résistance du mortier en R+1. Ce n'est donc pas la compression qui limite.
+
+Délai : compter environ **36 h d'impression par niveau** et 5 à 8 jours de plus sur site pour une maison à étage. La cible de 20 jours n'est pas réaliste pour un R+1 : plutôt 25 à 28 jours (estimation).
 
 ## 6. Planning d'une maison en 20 jours sur site
 Le principe : une **ligne de production** le long de la voie. Chaque lot est à une étape différente ; l'imprimante passe d'un lot à l'autre pendant que les équipes finissent les maisons précédentes.
