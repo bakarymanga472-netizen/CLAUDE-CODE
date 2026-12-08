@@ -1,0 +1,313 @@
+<title>Imprimer en hauteur</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : comparatif d'ingénieur pour choisir une machine
+   IDEA un banc d'essai : 9 machines construisent la même maison, une à la fois, sous les mêmes yeux
+   PICTURE la scène 3D de la solution choisie en train d'imprimer, avec ses limites rendues visibles
+   COLOUR fond blanc (nuit #111317), encre presque noire, jaune chantier #f3b200 pour la solution retenue, gris-bleu pour les autres
+   TYPE Archivo 800 pour les titres + Archivo
+   LAYOUT titre et verdict en haut ; scène à gauche, liste des 9 et fiche à droite ; sur téléphone : scène, puces défilantes, fiche */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#15171c,#eef0f3);--soft:light-dark(#5a6070,#a7adb9);--line:light-dark(#e2e4e9,#2b2f37);--panel:light-dark(#f3f4f6,#1a1d23);--yel:#f3b200;--no:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.lede{margin:0;color:var(--soft);max-width:70ch}
+.verdict{display:inline-block;margin-top:12px;background:var(--yel);color:#15171c;font-weight:600;padding:6px 12px;border-radius:8px}
+.main{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:20px;max-width:1240px;margin:0 auto}
+.fig{position:relative;height:clamp(420px,68vh,720px);border-radius:14px;overflow:hidden;background:#dfe8f1;touch-action:none}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none}
+.tl{position:absolute;transform:translate(-50%,-100%);font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;white-space:nowrap;background:#15171c;color:#fff}
+.tl.no{background:#b42318}
+.hud{position:absolute;left:12px;top:12px;right:12px;pointer-events:none}
+.hud span{display:inline-block;background:rgba(255,255,255,.92);color:#15171c;font-size:13px;font-weight:600;padding:5px 10px;border-radius:7px;font-variant-numeric:tabular-nums}
+.ctrl{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
+.ctrl button{font:600 14px Archivo,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #15171c;background:#fff;color:#15171c;cursor:pointer}
+.ctrl button:hover,.opts button:hover{background:var(--yel);color:#15171c}
+.ctrl button:focus-visible,.opts button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.side{display:flex;flex-direction:column;gap:14px}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.opts button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;text-align:left;font:600 15px Archivo,system-ui,sans-serif;padding:8px 10px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--panel);font-size:13px}
+.opts button[aria-pressed=true]{border-color:#15171c;box-shadow:inset 0 0 0 1px #15171c}
+.opts button.best b{background:var(--yel);color:#15171c}
+.card{background:var(--panel);border-radius:12px;padding:14px 16px}
+.card h2{font-weight:800;font-size:22px;line-height:1.15;margin:0 0 8px}
+.card dl{margin:0;display:grid;gap:8px}
+.card dt{font-size:13px;color:var(--soft)}
+.card dd{margin:0;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;margin-left:6px;vertical-align:middle}
+.tag.ok{background:var(--yel);color:#15171c}
+.tag.ko{background:color-mix(in srgb,var(--no) 16%,transparent);color:var(--no)}
+.note{font-size:13px;color:var(--soft);margin-top:12px;max-width:90ch}
+a{color:inherit}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.fig{height:clamp(400px,60svh,560px)}.opts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.opts li{flex:0 0 auto;scroll-snap-align:start}.opts button{width:auto;white-space:nowrap}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Imprimer une maison à étages : les 9 façons en 3D</h1>
+    <p class="lede">Choisis une solution : elle construit la même maison devant toi. Les étages qu'elle ne peut pas atteindre apparaissent en rouge transparent. Les modèles sont schématiques : les machines réelles sont plus détaillées, mais les principes et les limites sont justes.</p>
+    <span class="verdict">Le plus rapide et le plus sûr : le cadre à 4 tours (n° 1), retenu pour la Bâtisseuse B3</span>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="main">
+    <div class="fig" id="fig">
+      <canvas id="c" aria-label="Scène 3D : la solution choisie imprime une maison"></canvas>
+      <div id="labels"></div>
+      <div class="hud"><span id="hud">Chargement de la 3D…</span></div>
+      <div class="ctrl"><button id="play">Pause</button><button id="again">Recommencer</button></div>
+    </div>
+    <div class="side">
+      <ul class="opts" id="opts"></ul>
+      <div class="card" id="card" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="note wrap">Sources : COBOD BOD2 (maison Kamp C, immeuble ViliaSprint²), ICON Titan (8,2 m, 899 000 $), Putzmeister INSTATIQ P1 (portée de 26 m, couches de 10 cm), Apis Cor (Dubaï, 9,5 m), CyBe RC, brevets XtreeE, tour Tor Alva (30 m). Le détail et les liens sont dans le dossier du projet, et la machine retenue se trouve dans la <a href="https://claude.ai/artifact/WU3pJpA4QVYdaJ6zGKHW5H">maquette de la Bâtisseuse B3</a>. Les durées sont des estimations.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const OPTS = [
+  {nom: 'Cadre à 4 tours sur roues', ex: 'COBOD BOD2 : maison Kamp C de 8 m imprimée d\'une seule pièce, immeuble ViliaSprint² en R+2. Notre version B3 ajoute les roues et les vérins.', haut: '8 à 12 m, jusqu\'au R+2', vite: 'La plus rapide : la machine ne bouge pas entre les niveaux, seules les poutres montent. Environ 18 h d\'impression par niveau (estimation).', verdict: 'Retenue : éprouvée, précise, et sur roues elle passe d\'un lot à l\'autre sans démontage.', best: true},
+  {nom: 'Portique rehaussé à chaque étage', ex: 'Notre première version B1, avec un kit étage.', haut: 'Sans limite, en ajoutant des modules', vite: 'Il faut arrêter et rehausser la machine à chaque niveau : environ une demi-journée perdue à chaque fois (estimation).', verdict: 'Écartée : plus lente que le cadre à tours.'},
+  {nom: 'Bras sur flèche', ex: 'ICON Titan : 899 000 $, livraison prévue en 2027.', haut: '8,2 m maximum', vite: 'Annoncée à 16 pouces par seconde (environ 40 cm/s), non vérifiée.', verdict: 'Écartée : limitée à un étage (R+1), fabricant américain.'},
+  {nom: 'Flèche sur camion', ex: 'Putzmeister INSTATIQ P1 : une pompe à béton sur camion transformée en imprimante.', haut: 'Portée de 26 m ; hauteur d\'impression non publiée', vite: 'Montée en 90 min, couches de 10 cm sur 30 cm, 10 cm/s.', verdict: 'Très rapide à installer, mais gros cordons de béton et prix non publié.'},
+  {nom: 'Petite imprimante posée à chaque étage', ex: 'Apis Cor, Dubaï : bâtiment de 9,5 m ; l\'imprimante était déplacée à la grue.', haut: 'Sans limite', vite: 'Lente : une grue et beaucoup de déplacements.', verdict: 'Écartée.'},
+  {nom: 'Bras sur chenilles', ex: 'CyBe RC (à partir de 195 000 €), Apis Cor.', haut: 'Environ 3 à 4 m', vite: 'Le bras porte à 3 m environ : 6 à 10 repositionnements par niveau.', verdict: 'Bon pour le plain-pied, pas pour les étages.'},
+  {nom: 'Robots grimpants', ex: 'Projets de recherche (université de l\'Illinois, Espagne).', haut: 'Sans limite en théorie', vite: 'Non démontrée.', verdict: 'Trop tôt : rien d\'industriel aujourd\'hui.'},
+  {nom: 'Robot à câbles', ex: 'Robot parallèle à câbles breveté par XtreeE.', haut: 'Grande, selon les mâts', vite: 'Non démontrée sur une maison.', verdict: 'Écartée : brevetée et pas au point.'},
+  {nom: 'Éléments imprimés en usine', ex: 'Tour Tor Alva, 30 m (Suisse) : pièces imprimées à part puis assemblées.', haut: 'Sans limite', vite: 'Pose en quelques jours, mais il faut une usine, des camions et une grue.', verdict: 'Autre métier : à garder en réserve.'}
+];
+$('#opts').innerHTML = OPTS.map((o, i) => `<li><button id="o${i}" class="${o.best ? 'best' : ''}" aria-pressed="false"><b>${i + 1}</b><span>${o.nom}</span></button></li>`).join('');
+if (!window.THREE || !THREE.OrbitControls) { $('#hud').textContent = 'La 3D n\'a pas pu se charger (bibliothèque bloquée ou réseau).'; }
+else {
+const fig = $('#fig'), labels = $('#labels');
+const R = new THREE.WebGLRenderer({canvas: $('#c'), antialias: true});
+R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const S = new THREE.Scene(); S.background = new THREE.Color('#dfe8f1'); S.fog = new THREE.Fog('#dfe8f1', 70, 150);
+const cam = new THREE.PerspectiveCamera(42, 1, .1, 300), ctl = new THREE.OrbitControls(cam, $('#c'));
+ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 6; ctl.maxDistance = 90;
+S.add(new THREE.HemisphereLight('#ffffff', '#a89a7c', .7));
+const sun = new THREE.DirectionalLight('#fff3dc', .85); sun.position.set(20, 34, 14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 100}); S.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({color: '#b8aa8c', roughness: .95}));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; S.add(ground);
+
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: .8}, o));
+const YEL = M('#f3b200', {roughness: .55}), GREY = M('#8f9aa8', {roughness: .55, metalness: .3}), STEEL = M('#2b2f36', {roughness: .6, metalness: .3});
+const CONC = M('#cfcac2'), WOOD = M('#a9784d'), TIRE = M('#1c1e22', {roughness: .9}), RED = M('#c8412f', {roughness: .6});
+const GHOST = M('#d9534f', {transparent: true, opacity: .16, depthWrite: false});
+const CABLE = M('#15171c', {roughness: .4}), BLUE = M('#5b8def', {roughness: .5});
+const UP = new THREE.Vector3(0, 1, 0), v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const add = (geo, mat, x, y, z, p) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; p.add(m); return m; };
+const box = (w, h, d, mat, x, y, z, p) => add(new THREE.BoxGeometry(w, h, d), mat, x, y, z, p);
+const cyl = (r, h, mat, x, y, z, p) => add(new THREE.CylinderGeometry(r, r, h, 20), mat, x, y, z, p);
+const link = (t, mat, p) => box(t, 1, t, mat, 0, 0, 0, p);
+const orient = (m, a, b) => { const d = new THREE.Vector3().subVectors(b, a), L = d.length(); m.position.copy(a).addScaledVector(d, .5); m.scale.set(1, Math.max(L, .001), 1); if (L > 1e-6) m.quaternion.setFromUnitVectors(UP, d.normalize()); };
+const wheel = (x, y, z, r, p) => { const w = cyl(r, .3, TIRE, x, y, z, p); w.rotation.z = Math.PI / 2; return w; };
+function ik(B, T, L1, L2) {
+  const dx = T.x - B.x, dz = T.z - B.z, d = Math.hypot(dx, dz) || 1e-3, dy = T.y - B.y;
+  const r = Math.min(Math.hypot(d, dy), L1 + L2 - .01), a = Math.atan2(dy, d), c = (L1 * L1 + r * r - L2 * L2) / (2 * L1 * r);
+  const s = a + Math.acos(Math.max(-1, Math.min(1, c)));
+  return v3(B.x + dx / d * L1 * Math.cos(s), B.y + L1 * Math.sin(s), B.z + dz / d * L1 * Math.cos(s));
+}
+
+// Maison commune : dalle, murs par niveau (rayés comme des couches), planchers bois, étages impossibles en rouge
+const SLAB = .3, LV = 2.7, FL = .3, STEP = LV + FL, E = 4.85;
+const stripes = big => { const c = document.createElement('canvas'); c.width = 8; c.height = 32; const g = c.getContext('2d');
+  g.fillStyle = '#c4bdb1'; g.fillRect(0, 0, 8, 32); g.fillStyle = '#a69e90'; g.fillRect(0, big ? 26 : 29, 8, big ? 6 : 3); return c; };
+const FULL = [[-5, -E, 5, -E, .3], [5 - .15, -E + .15, 5 - .15, E - .15, .3], [5, E, -5, E, .3], [-E, E - .15, -E, -E + .15, .3], [1, -4.7, 1, 4.7, .2]];
+const HALVES = [[-5, -E, 0, -E], [0, -E, 5, -E], [E, -4.7, E, 0], [E, 0, E, 4.7], [5, E, 0, E], [0, E, -5, E], [-E, 4.7, -E, 0], [-E, 0, -E, -4.7]].map(a => [...a, .3]);
+function house(g, levels, o = {}) {
+  box(11, SLAB, 11, CONC, 0, SLAB / 2, 0, g);
+  const parts = o.halves ? HALVES : FULL, L = [], cv = stripes(o.big);
+  for (let l = 0; l < levels; l++) {
+    const base = SLAB + l * STEP;
+    const walls = parts.map(([x1, z1, x2, z2, t]) => { const len = Math.hypot(x2 - x1, z2 - z1), geo = new THREE.BoxGeometry(len, 1, o.big ? t + .12 : t); geo.translate(0, .5, 0);
+      const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      const m = add(geo, M('#ffffff', {map: tex}), (x1 + x2) / 2, base, (z1 + z2) / 2, g); m.rotation.y = -Math.atan2(z2 - z1, x2 - x1); m.userData.tex = tex; m.visible = false; return m; });
+    const floor = l > 0 ? box(10.3, FL, 10.3, WOOD, 0, base - FL / 2, 0, g) : null; if (floor) floor.visible = false;
+    L.push({walls, floor, base});
+  }
+  for (let l = levels; l < (o.ghost || 0); l++) box(10, LV, 10, GHOST, 0, SLAB + l * STEP + LV / 2, 0, g).castShadow = false;
+  const hw = (w, hh) => { w.visible = hh > .005; w.scale.y = Math.max(hh, .005); w.userData.tex.repeat.set(1, Math.max(hh / (o.big ? .2 : .1), .05)); };
+  return {L, top: levels * STEP - FL,
+    set(h) { L.forEach((lv, i) => { const hh = Math.max(0, Math.min(h - i * STEP, LV)); lv.walls.forEach(w => hw(w, hh)); if (lv.floor) lv.floor.visible = h >= i * STEP - .05; }); },
+    piece(i, hh) { hw(L[0].walls[i], hh); }};
+}
+const perim = u => { u = ((u % 1) + 1) % 1; const s = u * 4, k = Math.floor(s), f = s - k, C = [[-E, -E], [E, -E], [E, E], [-E, E], [-E, -E]];
+  return [C[k][0] + (C[k + 1][0] - C[k][0]) * f, C[k][1] + (C[k + 1][1] - C[k][1]) * f]; };
+
+// Les 9 machines : chacune renvoie update(p de 0 à 1, temps) et ses étiquettes
+const BUILD = [
+  g => { // 1. Cadre à 4 tours sur roues (B3)
+    const H = house(g, 3), TX = 7.5, TZ = 7, TH = 12;
+    [-1, 1].forEach(sx => [-1, 1].forEach(sz => { const x = sx * TX, z = sz * TZ;
+      box(.6, TH, .6, YEL, x, 1.2 + TH / 2, z, g); box(1.1, .35, 1.5, STEEL, x, 1.05, z, g); wheel(x, .45, z - .45, .45, g); wheel(x, .45, z + .45, .45, g);
+      box(.3, .9, .3, YEL, x + sx * .95, .7, z, g); box(.7, .08, .7, STEEL, x + sx * .95, .04, z, g); }));
+    const yb = [-1, 1].map(s => box(.5, .6, 2 * TZ + 1, YEL, s * TX, 0, 0, g)), br = box(2 * TX + .8, .9, .8, YEL, 0, 0, 0, g);
+    const car = box(1.3, 1.2, 1.2, STEEL, 0, 0, 0, g), mast = box(.36, 1, .36, STEEL, 0, 0, 0, g), hd = box(.55, .6, .55, YEL, 0, 0, 0, g);
+    return {update(p, t) { const h = p * H.top; H.set(h); const [x, z] = perim(t * .07), zb = SLAB + h + 1.47;
+      yb.forEach(b => b.position.y = zb); br.position.set(0, zb + .75, z); car.position.set(x, zb + .75, z); mast.position.set(x, zb - .35, z); hd.position.set(x, zb - 1.15, z); },
+      labels: [['Tours de 12 m : jusqu\'au R+2', () => v3(7.5, 13.8, 7)], ['Roues et vérins', () => v3(-7.5, 1.6, 7.9)]]};
+  },
+  g => { // 2. Portique rehaussé à chaque étage (B1 + kit étage)
+    const H = house(g, 3), TX = 7.5;
+    [-1, 1].forEach(s => { [-.5, .5].forEach(o => box(.08, .14, 34, GREY, s * TX + o, .27, 0, g)); for (let z = -16.5; z <= 16.5; z += .7) box(1.6, .12, .22, M('#8d7a62'), s * TX, .14, z, g); });
+    const legs = [], ext = [], bog = [];
+    [-1, 1].forEach(s => [-1.6, 1.6].forEach(z => { bog.push({z, m: box(1.3, .45, 1.5, STEEL, s * TX, .98, z, g)}); legs.push({s, z, m: link(.34, YEL, g)}); ext.push({s, z, m: link(.42, GREY, g)}); }));
+    const br = box(2 * TX + 1.4, .9, .8, YEL, 0, 0, 0, g), car = box(1.4, 1.3, 1.3, STEEL, 0, 0, 0, g), mast = link(.36, YEL, g), hd = box(.55, .6, .55, YEL, 0, 0, 0, g);
+    return {update(p, t) { const h = p * H.top; H.set(h); const l = Math.min(Math.floor(h / STEP), 2), f = h - l * STEP;
+      const e = 3 * l + (f > LV ? 3 * (f - LV) / FL : 0), [x, z] = perim(t * .07), top = 5.3 + e;
+      legs.forEach(L => orient(L.m, v3(L.s * TX, 1.2 + e, z + L.z), v3(L.s * TX, top, z))); ext.forEach(X => { X.m.visible = e > .01; orient(X.m, v3(X.s * TX, 1.2, z + X.z), v3(X.s * TX, 1.2 + e, z + X.z)); });
+      bog.forEach(b => b.m.position.z = b.z + z);
+      br.position.set(0, top + .55, z); car.position.set(x, top + .55, z); hd.position.set(x, SLAB + h + .32, z); orient(mast, v3(x, top, z), v3(x, SLAB + h + .62, z)); },
+      labels: [['Rehausse à chaque étage : la machine s\'arrête', () => v3(-7.5, 6.5, 0), true]]};
+  },
+  g => { // 3. Bras sur flèche (type ICON Titan), limité à 8,2 m
+    const H = house(g, 2, {ghost: 3});
+    box(2.4, 1, 2.4, STEEL, -8.5, .5, 0, g); box(1, 3, 1, GREY, -8.5, 2.5, 0, g);
+    const B = v3(-8.5, 4, 0), a1 = link(.5, GREY, g), a2 = link(.4, GREY, g), a3 = link(.16, STEEL, g), hd = box(.45, .5, .45, GREY, 0, 0, 0, g);
+    [[-5.4, -5.4], [5.4, -5.4], [5.4, 5.4], [-5.4, 5.4]].forEach(([x, z], i, A) => { const n = A[(i + 1) % 4]; orient(link(.05, RED, g), v3(x, 8.2, z), v3(n[0], 8.2, n[1])); });
+    return {update(p, t) { const h = p * H.top; H.set(h); const [x, z] = perim(t * .07), T = v3(x, SLAB + h + 1.4, z), El = ik(B, T, 8.5, 8.5);
+      orient(a1, B, El); orient(a2, El, T); orient(a3, T, v3(x, SLAB + h + .5, z)); hd.position.set(x, SLAB + h + .3, z); },
+      labels: [['Limite du bras : 8,2 m', () => v3(-5.4, 8.6, 5.4), true], ['Étage impossible', () => v3(5.2, 9.9, -4), true]]};
+  },
+  g => { // 4. Flèche sur camion (type Putzmeister INSTATIQ P1)
+    const H = house(g, 2, {big: true});
+    box(2.5, 2.6, 2.4, RED, -14, 1.7, -6.5, g); box(2.5, 1.1, 10, GREY, -14, 1.25, 0, g);
+    [-5.5, -2.5, 1.5, 3.5].forEach(z => [-1.3, 1.3].forEach(o => wheel(-14 + o, .55, z, .55, g)));
+    [[-1, -3.5], [1, -3.5], [-1, 3], [1, 3]].forEach(([s, z]) => { orient(link(.25, GREY, g), v3(-14 + s * 1.2, 1.2, z), v3(-14 + s * 4.6, .4, z)); box(.8, .1, .8, STEEL, -14 + s * 4.6, .05, z, g); });
+    cyl(.9, .8, GREY, -14, 2.2, -1, g);
+    const B = v3(-14, 3, -1), a1 = link(.55, RED, g), a2 = link(.45, RED, g), a3 = link(.18, STEEL, g), hd = box(.6, .5, .6, RED, 0, 0, 0, g);
+    return {update(p, t) { const h = p * H.top; H.set(h); const [x, z] = perim(t * .06), T = v3(x, SLAB + h + 1.8, z), El = ik(B, T, 11, 11);
+      orient(a1, B, El); orient(a2, El, T); orient(a3, T, v3(x, SLAB + h + .55, z)); hd.position.set(x, SLAB + h + .3, z); },
+      labels: [['Portée de 26 m, montage en 90 min', () => v3(-14, 4.2, -6.5)], ['Couches de 10 cm : gros cordons', () => v3(5, 3.4, 5)]]};
+  },
+  g => { // 5. Petite imprimante posée à chaque étage, déplacée à la grue (type Apis Cor, Dubaï)
+    const H = house(g, 3);
+    box(1.4, 24, 1.4, RED, -12, 12, -12, g);
+    const jib = new THREE.Group(); jib.position.set(-12, 24, -12); g.add(jib);
+    box(26, .8, .8, RED, 9, 0, 0, jib); box(8, .8, .8, RED, -4, 0, 0, jib); box(2.4, 1.6, 2, STEEL, -7, -.6, 0, jib);
+    const cable = link(.04, CABLE, g), hook = box(.5, .5, .5, STEEL, 0, 0, 0, g);
+    const P = new THREE.Group(); g.add(P); box(1.4, .9, 1.4, GREY, 0, .45, 0, P); box(.4, 2.6, .4, GREY, 0, 2.2, 0, P);
+    const arm = link(.22, GREY, g), drop = link(.12, STEEL, g);
+    return {update(p, t) { const h = p * H.top; H.set(h); const l = Math.min(Math.floor(h / STEP), 2), f = h - l * STEP;
+      let py = SLAB + l * STEP; const lifting = f > LV && l < 2; if (lifting) py += (f - LV) / FL * STEP;
+      P.position.y = py; const [x, z] = perim(t * .07), ay = py + 3.3;
+      orient(arm, v3(0, ay, 0), v3(x, ay, z)); orient(drop, v3(x, ay, z), v3(x, SLAB + h + .05, z));
+      const tx = lifting ? 0 : -4, tz = lifting ? 0 : -16, yaw = Math.atan2(-(tz + 12), tx + 12); jib.rotation.y = yaw;
+      const r = Math.hypot(tx + 12, tz + 12), tip = v3(-12 + Math.cos(yaw) * r, 23.6, -12 - Math.sin(yaw) * r), hy = lifting ? py + 3.6 : 14;
+      orient(cable, tip, v3(tip.x, hy + .25, tip.z)); hook.position.set(tip.x, hy, tip.z); },
+      labels: [['La grue remonte l\'imprimante à chaque étage', () => v3(-12, 25.5, -12), true]]};
+  },
+  g => { // 6. Bras sur chenilles (type CyBe RC) : plain-pied, repositionnements
+    const H = house(g, 1, {halves: true, ghost: 3});
+    const Rb = new THREE.Group(); g.add(Rb);
+    [-.6, .6].forEach(o => box(.35, .5, 1.8, TIRE, o, .25, 0, Rb)); box(1.1, .5, 1.4, GREY, 0, .7, 0, Rb); box(.4, .5, .4, GREY, 0, 1.2, 0, Rb);
+    const a1 = link(.24, GREY, g), a2 = link(.18, GREY, g), hd = box(.3, .35, .3, STEEL, 0, 0, 0, g);
+    const pos = HALVES.map(([x1, z1, x2, z2]) => { const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2, n = Math.hypot(mx, mz) || 1; return [mx - mx / n * 2.4, mz - mz / n * 2.4, x1, z1, x2, z2]; });
+    let moves = 0;
+    return {update(p, t) { const s = p * 8, k = Math.min(Math.floor(s), 7), f = s - k;
+      HALVES.forEach((_, i) => H.piece(i, i < k ? LV : i > k ? 0 : Math.min(f / .8, 1) * LV));
+      const [bx, bz, x1, z1, x2, z2] = pos[k], nx = pos[(k + 1) % 8];
+      let rx = bx, rz = bz; if (f > .8 && k < 7) { const e = (f - .8) / .2; rx = bx + (nx[0] - bx) * e; rz = bz + (nx[1] - bz) * e; }
+      Rb.position.set(rx, 0, rz); Rb.rotation.y = Math.atan2(rx, rz);
+      const w = (Math.sin(t * 1.6) + 1) / 2, hh = Math.min(f / .8, 1) * LV, T = v3(x1 + (x2 - x1) * w, SLAB + hh + .6, z1 + (z2 - z1) * w);
+      const B = v3(rx, 1.45, rz), El = ik(B, T, 2.2, 2.2); orient(a1, B, El); orient(a2, El, T); hd.position.set(T.x, T.y - .3, T.z);
+      moves = k; },
+      hud: () => `Repositionnement ${moves + 1} sur 8 pour un seul niveau`,
+      labels: [['Étages hors de portée', () => v3(0, 6.4, 5.2), true]]};
+  },
+  g => { // 7. Robots grimpants (recherche)
+    const H = house(g, 3), bots = [];
+    for (let i = 0; i < 4; i++) { const b = new THREE.Group(); g.add(b); box(.8, .35, .55, BLUE, 0, .35, 0, b);
+      [-.3, .3].forEach(x => [-.3, .3].forEach(z => box(.08, .4, .08, STEEL, x, .1, z, b))); box(.14, .3, .14, STEEL, 0, -.05, 0, b); bots.push(b); }
+    return {update(p, t) { const h = p * H.top; H.set(h);
+      bots.forEach((b, i) => { const u = t * .05 + i / 4, [x, z] = perim(u), [x2, z2] = perim(u + .002); b.position.set(x, SLAB + h + .1, z); b.rotation.y = Math.atan2(x2 - x, z2 - z) - Math.PI / 2; }); },
+      labels: [['Stade recherche', () => v3(0, SLAB + H.top + 1.5, 0), true]]};
+  },
+  g => { // 8. Robot à câbles
+    const H = house(g, 2, {ghost: 3}), D = 9.5, MH = 15, eff = box(.9, .5, .9, GREY, 0, 0, 0, g), noz = box(.14, .5, .14, STEEL, 0, 0, 0, g), cab = [];
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { box(.5, MH, .5, GREY, sx * D, MH / 2, sz * D, g); cab.push({sx, sz, up: link(.035, CABLE, g), lo: link(.035, CABLE, g)}); });
+    return {update(p, t) { const h = p * H.top; H.set(h); const [x, z] = perim(t * .07), y = SLAB + h + 1.1;
+      eff.position.set(x, y, z); noz.position.set(x, y - .45, z);
+      cab.forEach(c => { orient(c.up, v3(c.sx * D, MH, c.sz * D), v3(x + c.sx * .45, y + .25, z + c.sz * .45)); orient(c.lo, v3(c.sx * D, .6, c.sz * D), v3(x + c.sx * .45, y - .25, z + c.sz * .45)); }); },
+      labels: [['Breveté par XtreeE', () => v3(9.5, 16, 9.5), true]]};
+  },
+  g => { // 9. Éléments imprimés en usine, posés à la grue
+    box(11, SLAB, 11, CONC, 0, SLAB / 2, 0, g);
+    const cv = stripes(false), panels = [], floors = [];
+    for (let l = 0; l < 3; l++) { HALVES.forEach(([x1, z1, x2, z2, th]) => { const len = Math.hypot(x2 - x1, z2 - z1), tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, LV / .1);
+        const m = box(len, LV, th, M('#ffffff', {map: tex}), 0, 0, 0, g); m.rotation.y = -Math.atan2(z2 - z1, x2 - x1); m.userData.to = v3((x1 + x2) / 2, SLAB + l * STEP + LV / 2, (z1 + z2) / 2); m.visible = false; panels.push(m); });
+      if (l > 0) { const f = box(10.3, FL, 10.3, WOOD, 0, SLAB + l * STEP - FL / 2, 0, g); f.visible = false; floors.push(f); } }
+    box(2.5, 1.1, 9, GREY, -15, 1.2, 8, g); box(2.5, 2.6, 2.4, RED, -15, 1.7, 2.4, g); [5, 8, 11].forEach(z => [-1.3, 1.3].forEach(o => wheel(-15 + o, .55, z, .55, g)));
+    const stack = box(2.2, 3, 7, CONC, -15, 3.3, 8.6, g);
+    box(3, 1.4, 5, M('#f3b200'), -9, .9, -10, g);
+    const P = v3(-9, 2.6, -10), boom = link(.45, YEL, g), cable = link(.04, CABLE, g);
+    return {update(p) { const N = panels.length, s = p * N, i = Math.min(Math.floor(s), N - 1), f = s - i;
+      panels.forEach((m, j) => { m.visible = j <= i; if (j < i || (j === i && f >= .75)) m.position.copy(m.userData.to); });
+      floors.forEach((fl, k) => fl.visible = i >= (k + 1) * 8);
+      const m = panels[i], from = v3(-15, 5.5, 8.6), to = m.userData.to, e = Math.min(f / .75, 1);
+      const cur = from.clone().lerp(to, e); cur.y += Math.sin(e * Math.PI) * 5; if (f < .75) m.position.copy(cur);
+      const top = v3(cur.x, cur.y + LV / 2, cur.z), tip = v3(cur.x, Math.max(cur.y + 7, 14), cur.z);
+      orient(boom, P, tip); orient(cable, tip, top); stack.scale.y = Math.max(1 - (i + 1) / N, .05); stack.position.y = 1.8 + 1.5 * stack.scale.y; },
+      labels: [['Usine, transport, grue', () => v3(-15, 6.4, 8), true]]};
+  }
+];
+
+// Sélection, caméra, boucle
+let sel = 0, root = null, cur = null, t0 = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, touched = false;
+const DUR = 26, HOLD = 3;
+function dispose(o) { o.traverse(c => { if (c.geometry) c.geometry.dispose(); if (c.material && c.material.map) c.material.map.dispose(); }); }
+const CAMK = [1, 1, 1, 1.15, 1.6, .95, .9, 1.3, 1.15], CAMY = [4.5, 4.5, 4, 3, 8, 2.5, 3.5, 6, 4];
+function camHome() { const k = (cam.aspect < 1 ? 1.7 : 1) * CAMK[sel]; cam.position.set(24 * k, 17 * k, 26 * k); ctl.target.set(-2, CAMY[sel], 0); }
+function select(i) {
+  sel = i; if (root) { S.remove(root); dispose(root); }
+  root = new THREE.Group(); S.add(root); cur = BUILD[i](root); t0 = performance.now() / 1000;
+  labels.innerHTML = cur.labels.map((l, j) => `<div class="tl${l[2] ? ' no' : ''}" id="t${j}"></div>`).join('');
+  cur.labels.forEach((l, j) => document.getElementById('t' + j).textContent = l[0]);
+  OPTS.forEach((o, j) => document.getElementById('o' + j).setAttribute('aria-pressed', j === i));
+  const o = OPTS[i];
+  $('#card').innerHTML = `<h2></h2><dl><div><dt>Exemple réel</dt><dd id="cEx"></dd></div><div><dt>Hauteur</dt><dd id="cH"></dd></div><div><dt>Vitesse</dt><dd id="cV"></dd></div><div><dt>Verdict</dt><dd id="cD"></dd></div></dl>`;
+  const h2 = $('#card h2'); h2.textContent = (i + 1) + '. ' + o.nom; const tg = document.createElement('span'); tg.className = 'tag ' + (o.best ? 'ok' : 'ko'); tg.textContent = o.best ? 'Retenue' : 'Écartée'; h2.append(tg);
+  $('#cEx').textContent = o.ex; $('#cH').textContent = o.haut; $('#cV').textContent = o.vite; $('#cD').textContent = o.verdict;
+  if (!touched) camHome();
+}
+OPTS.forEach((o, i) => document.getElementById('o' + i).onclick = () => select(i));
+$('#play').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Reprendre'; if (playing) t0 = performance.now() / 1000 - pT; };
+$('#play').textContent = playing ? 'Pause' : 'Reprendre';
+$('#again').onclick = () => { t0 = performance.now() / 1000; pT = 0; };
+ctl.addEventListener('start', () => { touched = true; });
+const ro = new ResizeObserver(() => { const w = fig.clientWidth, h = fig.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (!touched) camHome(); });
+ro.observe(fig);
+let pT = playing ? 0 : DUR * .62;
+select(0);
+function tick() {
+  const now = performance.now() / 1000;
+  if (playing) pT = now - t0; if (pT > DUR + HOLD) { t0 = now; pT = 0; }
+  const p = Math.min(pT / DUR, 1);
+  cur.update(p, now);
+  ctl.update(); R.render(S, cam);
+  const w = fig.clientWidth, hh = fig.clientHeight;
+  cur.labels.forEach((l, j) => { const el = document.getElementById('t' + j), v = l[1]().project(cam), ok = v.z < 1 && Math.abs(v.x) < 1.02 && Math.abs(v.y) < 1.02;
+    el.style.display = ok ? '' : 'none'; if (ok) { el.style.left = ((v.x + 1) / 2 * w).toFixed(1) + 'px'; el.style.top = ((1 - v.y) / 2 * hh).toFixed(1) + 'px'; } });
+  $('#hud').textContent = `${sel + 1}. ${OPTS[sel].nom} · ` + (cur.hud ? cur.hud() : `construction ${Math.round(p * 100)} %`);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+}
+}
+</script>
